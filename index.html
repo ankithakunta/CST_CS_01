@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Caesar Cipher — SkillCraft Technology</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <div class="noise"></div>
+
+  <header>
+    <div class="brand">
+      <span class="brand-icon">⌬</span>
+      <span class="brand-name">SkillCraft <em>Technology</em></span>
+    </div>
+    <div class="header-tag">Caesar Cipher Engine</div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1 class="hero-title">
+        <span class="line1">Encrypt.</span>
+        <span class="line2">Decrypt.</span>
+        <span class="line3">Conquer.</span>
+      </h1>
+      <p class="hero-sub">Classical cryptography, reimagined for the modern age.</p>
+    </section>
+
+    <div class="card-grid">
+
+      <!-- LEFT: Input Panel -->
+      <div class="card input-card">
+        <div class="card-label">01 / INPUT</div>
+
+        <div class="field-group">
+          <label for="messageInput">Your Message</label>
+          <textarea id="messageInput" placeholder="Type your message here…" rows="5" spellcheck="false"></textarea>
+          <div class="char-count"><span id="charCount">0</span> characters</div>
+        </div>
+
+        <div class="field-group shift-group">
+          <label for="shiftRange">Shift Value <span id="shiftDisplay" class="shift-badge">3</span></label>
+          <input type="range" id="shiftRange" min="1" max="25" value="3" />
+          <div class="shift-labels">
+            <span>1</span><span>13</span><span>25</span>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>Mode</label>
+          <div class="mode-toggle">
+            <button class="mode-btn active" id="encryptBtn" data-mode="encrypt">
+              <span class="mode-icon">🔒</span> Encrypt
+            </button>
+            <button class="mode-btn" id="decryptBtn" data-mode="decrypt">
+              <span class="mode-icon">🔓</span> Decrypt
+            </button>
+          </div>
+        </div>
+
+        <button class="run-btn" id="runBtn">
+          <span class="run-label">Run Cipher</span>
+          <span class="run-arrow">→</span>
+        </button>
+      </div>
+
+      <!-- RIGHT: Output Panel -->
+      <div class="card output-card">
+        <div class="card-label">02 / OUTPUT</div>
+
+        <div class="output-mode-tag" id="outputModeTag">Encrypted</div>
+
+        <div class="output-box">
+          <pre id="outputText" class="output-pre">Your result will appear here…</pre>
+        </div>
+
+        <div class="output-actions">
+          <button class="action-btn" id="copyBtn" title="Copy to clipboard">
+            <span>Copy</span> <span class="btn-icon">⧉</span>
+          </button>
+          <button class="action-btn" id="swapBtn" title="Send output to input">
+            <span>Use as Input</span> <span class="btn-icon">⇄</span>
+          </button>
+          <button class="action-btn danger" id="clearBtn" title="Clear all">
+            <span>Clear</span> <span class="btn-icon">✕</span>
+          </button>
+        </div>
+
+        <div class="cipher-wheel-wrapper">
+          <canvas id="cipherWheel" width="260" height="260"></canvas>
+          <div class="wheel-label">Cipher Wheel — Shift <span id="wheelShiftLabel">3</span></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Alphabet Map -->
+    <div class="card alphabet-card">
+      <div class="card-label">03 / ALPHABET MAP</div>
+      <div class="alphabet-grid" id="alphabetGrid"></div>
+    </div>
+
+  </main>
+
+  <footer>
+    <span>© 2025 SkillCraft Technology</span>
+    <span class="footer-sep">|</span>
+    <span>Caesar Cipher Engine</span>
+  </footer>
+
+  <div class="toast" id="toast">Copied to clipboard!</div>
+
+  <script src="js/cipher.js"></script>
+  <script src="js/ui.js"></script>
+</body>
+</html>
